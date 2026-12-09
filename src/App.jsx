@@ -69,8 +69,22 @@ const skillNames = {
   }
 };
 
+const propertyLink = {
+  title: "PropertyLink",
+  image: baseAsset("propertylink/home.jpg"),
+  tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "Supabase PostgreSQL"],
+};
+
+const propertyLinkDemo = "https://propertylink-tau.vercel.app/";
+
 const projects = {
   en: [
+    {
+      ...propertyLink,
+      desc: "PropertyLink helps people find property to buy or rent in Thailand. Users can browse and save listings in Thai or English. Sellers can submit listings for review before they go live.",
+      contribution: "I worked as a Full-stack Developer on our three-person team. I helped build the frontend and backend, including language switching, property search filters, and the five-step form sellers use to create a listing.",
+      links: [{ label: "💻 View live site", url: propertyLinkDemo }]
+    },
     {
       title: "Fourier Series Calculator & Plotter",
       desc: "A Python desktop application built with Tkinter, NumPy, SciPy, and Matplotlib. It computes Fourier coefficients using numerical integration and dynamically visualizes the convergence of trigonometric series against original periodic functions, supporting both single and piecewise functions.",
@@ -149,6 +163,12 @@ const projects = {
     */
   ],
   th: [
+    {
+      ...propertyLink,
+      desc: "เว็บไซต์ค้นหาอสังหาริมทรัพย์สำหรับซื้อหรือเช่าในไทย ใช้งานได้ทั้งภาษาไทยและอังกฤษ ผู้ใช้บันทึกประกาศที่สนใจได้ ส่วนผู้ขายส่งประกาศให้ผู้ดูแลตรวจก่อนเผยแพร่",
+      contribution: "โปรเจกต์นี้เราทำกัน 3 คน ผมรับบท Full-stack Developer ดูแลทั้ง Frontend และ Backend งานที่ผมทำมีทั้งระบบสลับภาษา ตัวกรองค้นหา และฟอร์ม 5 ขั้นตอนที่ผู้ขายใช้สร้างประกาศ",
+      links: [{ label: "💻 ทดลองใช้เว็บไซต์", url: propertyLinkDemo }]
+    },
     {
       title: "เครื่องคำนวณและวาดกราฟอนุกรมฟูเรียร์",
       desc: "แอปพลิเคชันเดสก์ท็อป Python ที่พัฒนาขึ้นด้วย Tkinter, NumPy, SciPy และ Matplotlib คำนวณสัมประสิทธิ์อนุกรมฟูเรียร์ด้วยการหาปริพันธ์เชิงตัวเลขและแสดงภาพความสอดคล้องและการลู่เข้าของอนุกรมตรีโกณมิติเปรียบเทียบกับฟังก์ชันคาบดั้งเดิม รองรับทั้งฟังก์ชันเดี่ยวและฟังก์ชันเป็นช่วง",
@@ -443,6 +463,7 @@ const translations = {
     projectsTitle: "Engineering Projects",
     projectsSub: "Swipe horizontally to explore projects across software engineering, machine learning, and mathematical modeling.",
     projectFilesTitle: "Project Files & Assets",
+    projectContributionTitle: "My Contribution",
     projectClose: "Close Details",
     projectMoreTitle: "More to Come",
     projectMoreDesc: "Developing future applications and core engineering systems.",
@@ -511,6 +532,7 @@ const translations = {
     projectsTitle: "โครงการทางวิศวกรรม",
     projectsSub: "เลื่อนในแนวนอนเพื่อสำรวจโครงการต่างๆ ทั้งวิศวกรรมซอฟต์แวร์, การเรียนรู้ของเครื่อง, และการสร้างแบบจำลองทางคณิตศาสตร์",
     projectFilesTitle: "ไฟล์และข้อมูลโครงการ",
+    projectContributionTitle: "งานที่ผมรับผิดชอบ",
     projectClose: "ปิด",
     projectMoreTitle: "ผลงานเพิ่มเติมเร็วๆ นี้",
     projectMoreDesc: "กำลังพัฒนาแอปพลิเคชันและระบบวิศวกรรมหลักอื่นๆ เพิ่มเติมในอนาคต",
@@ -977,20 +999,11 @@ export default function App() {
           {projects[lang].map((project, index) => (
             <div
               key={index}
-              onClick={() => setSelectedProjectIndex(index)}
-              className={
-                darkMode
-                  ? "min-w-[290px] bg-zinc-900/40 border border-zinc-800 rounded-2xl p-5 hover:border-zinc-700 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col justify-between snap-start group shadow-xl"
-                  : "min-w-[290px] bg-white border border-zinc-200 rounded-2xl p-5 hover:border-zinc-400 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col justify-between snap-start shadow-sm group hover:shadow-md"
-              }
+              className={`group relative flex w-[min(290px,100%)] shrink-0 snap-start flex-col justify-between rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1.5 ${darkMode ? "border-zinc-800 bg-zinc-900/40 shadow-xl hover:border-zinc-700" : "border-zinc-200 bg-white shadow-sm hover:border-zinc-400 hover:shadow-md"}`}
             >
               <div>
-                <div className="h-44 w-full rounded-xl overflow-hidden mb-4 relative bg-zinc-950">
-                  <img src={project.image} alt={project.title} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-50 group-hover:opacity-20 transition-opacity" />
-                  <span className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-black/80 backdrop-blur-md text-[10px] font-semibold text-zinc-200 border border-zinc-700">
-                    Project #{index + 1}
-                  </span>
+                <div className={`mb-4 h-44 w-full overflow-hidden rounded-xl ${darkMode ? "bg-zinc-950" : "bg-zinc-100"}`}>
+                  <img src={project.image} alt={project.title} className="h-full w-full object-contain" />
                 </div>
                 <h3 className={`text-base md:text-lg font-bold tracking-tight mb-2 leading-snug break-words transition-colors ${darkMode ? "text-zinc-100 group-hover:text-blue-400" : "text-zinc-900 group-hover:text-blue-600"}`}>{project.title}</h3>
                 <p className={`text-xs leading-relaxed ${darkMode ? "text-zinc-400" : "text-zinc-600"}`}>
@@ -998,17 +1011,22 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="mt-5 flex justify-between items-center gap-2">
-                <div className="flex flex-wrap gap-1.5">
+              <div className="mt-5 flex items-end justify-between gap-2">
+                <div className="flex min-w-0 flex-wrap gap-1.5">
                   {project.tags.slice(0, 3).map((tag, tIdx) => (
                     <span key={tIdx} className={`text-[10px] px-2.5 py-1 rounded-lg shrink-0 font-medium border ${darkMode ? "bg-zinc-800/80 text-zinc-300 border-zinc-700/60" : "bg-zinc-100 text-zinc-700 border-zinc-200"}`}>
                       {tag}
                     </span>
                   ))}
                 </div>
-                <span className={`text-xs font-semibold shrink-0 flex items-center gap-1 group-hover:translate-x-1 transition-transform ${darkMode ? "text-blue-400" : "text-blue-600"}`}>
-                  Explore <FaChevronRight className="text-[10px]" />
-                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProjectIndex(index)}
+                  aria-label={`Explore ${project.title}`}
+                  className={`inline-flex h-9 w-24 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg border text-xs font-semibold transition-colors after:absolute after:inset-0 ${darkMode ? "border-zinc-800 text-blue-400 group-hover:bg-zinc-800" : "border-zinc-200 text-blue-600 group-hover:bg-blue-50"}`}
+                >
+                  Explore <FaChevronRight aria-hidden="true" className="text-[10px]" />
+                </button>
               </div>
             </div>
           ))}
@@ -1056,10 +1074,9 @@ export default function App() {
 
         <div className="flex gap-6 overflow-x-auto pb-6 scrollbar-thin snap-x snap-mandatory">
           {certificates[lang].map((cert, index) => (
-            <div 
+            <div
               key={cert.id}
-              onClick={() => setSelectedCertIndex(index)}
-              className={`min-w-[280px] rounded-2xl border overflow-hidden transition-all duration-300 group cursor-pointer flex flex-col justify-between snap-start hover:-translate-y-1.5 ${
+              className={`group relative flex w-[min(280px,100%)] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1.5 ${
                 darkMode 
                   ? "bg-zinc-900/40 border-zinc-800 hover:border-zinc-700 hover:shadow-xl" 
                   : "bg-white border-zinc-200 shadow-sm hover:border-zinc-400 hover:shadow-md"
@@ -1091,17 +1108,22 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="p-4 pt-0 flex items-center justify-between gap-2">
-                <div className="flex flex-wrap gap-1">
+              <div className="flex items-end justify-between gap-2 p-4 pt-0">
+                <div className="flex min-w-0 flex-wrap gap-1">
                   {cert.tags.map((t, idx) => (
                     <span key={idx} className={`text-[9px] px-2.5 py-1 rounded-lg font-medium border ${darkMode ? "bg-zinc-800/80 text-zinc-300 border-zinc-700/50" : "bg-zinc-100 text-zinc-700 border-zinc-200"}`}>
                       {t}
                     </span>
                   ))}
                 </div>
-                <span className={`text-xs font-semibold group-hover:translate-x-1 transition-transform flex items-center gap-1 ${darkMode ? "text-blue-400" : "text-blue-600"}`}>
-                  <FaExpand className="text-[10px]" /> {translations[lang].certsView}
-                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCertIndex(index)}
+                  aria-label={`${translations[lang].certsView} — ${cert.title}`}
+                  className={`inline-flex h-9 w-32 shrink-0 cursor-pointer items-center justify-end gap-1 whitespace-nowrap text-xs font-semibold after:absolute after:inset-0 ${darkMode ? "text-blue-400" : "text-blue-600"}`}
+                >
+                  <FaExpand aria-hidden="true" className="text-[10px]" /> {translations[lang].certsView}
+                </button>
               </div>
             </div>
           ))}
@@ -1112,7 +1134,7 @@ export default function App() {
       {selectedCert && (
         <div className="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-50 p-4 animate-fadeIn">
           <div className={`relative rounded-2xl w-full max-w-3xl border overflow-hidden shadow-2xl flex flex-col animate-modal-zoom ${darkMode ? "bg-zinc-950 border-zinc-800 text-zinc-100" : "bg-white border-zinc-200 text-zinc-900"}`}>
-            <div className={`flex justify-between items-center p-4 border-b ${darkMode ? "border-zinc-800/80" : "border-zinc-200"}`}>
+            <div className={`p-4 border-b ${darkMode ? "border-zinc-800/80" : "border-zinc-200"}`}>
               <div className="flex items-center gap-2">
                 <FaAward className={darkMode ? "text-blue-400 text-lg" : "text-blue-600 text-lg"} />
                 <div>
@@ -1120,12 +1142,6 @@ export default function App() {
                   <p className={`text-[10px] ${darkMode ? "text-zinc-400" : "text-zinc-500"}`}>{selectedCert.issuer} ({selectedCert.date})</p>
                 </div>
               </div>
-              <button 
-                onClick={() => setSelectedCertIndex(null)}
-                className={`p-1.5 rounded-lg transition ${darkMode ? "bg-zinc-800/50 text-zinc-400 hover:text-white hover:bg-zinc-800" : "bg-zinc-100 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200"}`}
-              >
-                <FaTimes />
-              </button>
             </div>
 
             <div className="p-4 flex items-center justify-center bg-black/40">
@@ -1136,9 +1152,10 @@ export default function App() {
               />
             </div>
 
-            <div className={`p-4 flex justify-between items-center border-t text-xs ${darkMode ? "border-zinc-800/80" : "border-zinc-200"}`}>
+            <div className={`p-4 flex justify-between items-center gap-3 border-t text-xs ${darkMode ? "border-zinc-800/80" : "border-zinc-200"}`}>
               <p className={`max-w-md ${darkMode ? "text-zinc-400" : "text-zinc-600"}`}>{selectedCert.desc}</p>
               <button
+                type="button"
                 onClick={() => setSelectedCertIndex(null)}
                 className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition shrink-0 shadow-sm"
               >
@@ -1152,16 +1169,45 @@ export default function App() {
       {/* Popup Project Details Modal */}
       {selectedProject && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className={`rounded-2xl w-full max-w-2xl max-h-[90vh] md:max-h-[80vh] border flex flex-col md:flex-row overflow-hidden shadow-2xl animate-modal-zoom ${darkMode ? "bg-[#0c0c0e] border-zinc-800" : "bg-white border-zinc-200"}`}>
-            <div className="md:w-1/2 p-4 flex items-center justify-center bg-black/20 shrink-0">
-              <img src={selectedProject.image} alt={selectedProject.title} className="max-h-[160px] md:max-h-[300px] w-full object-cover rounded-xl shadow-md" />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-detail-title"
+            className={`flex max-h-[calc(100dvh-2rem)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border shadow-2xl animate-modal-zoom md:max-h-[80dvh] ${darkMode ? "border-zinc-800 bg-[#0c0c0e]" : "border-zinc-200 bg-white"}`}
+          >
+            <div className={`flex shrink-0 items-center justify-between gap-4 border-b px-4 py-3 sm:px-6 ${darkMode ? "border-zinc-800" : "border-zinc-200"}`}>
+              <h2 id="project-detail-title" className={`min-w-0 break-words text-base font-bold tracking-tight sm:text-xl ${darkMode ? "text-zinc-100" : "text-zinc-900"}`}>{selectedProject.title}</h2>
+              <button
+                type="button"
+                onClick={() => setSelectedProjectIndex(null)}
+                className="flex shrink-0 items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-500"
+              >
+                <FaTimes aria-hidden="true" />
+                {translations[lang].projectClose}
+              </button>
             </div>
-            <div className="md:w-1/2 p-6 flex flex-col justify-between overflow-y-auto min-h-0">
-              <div>
-                <h2 className={`text-xl font-bold tracking-tight mb-2.5 ${darkMode ? "text-zinc-100" : "text-zinc-900"}`}>{selectedProject.title}</h2>
+            <div className="flex min-h-0 flex-col overflow-y-auto md:flex-row">
+              <div className={`flex shrink-0 items-center justify-center p-4 md:w-3/5 ${darkMode ? "bg-zinc-950" : "bg-zinc-100"}`}>
+                <img
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  className="max-h-[min(28dvh,220px)] w-full object-contain md:max-h-[56dvh]"
+                />
+              </div>
+              <div className="min-w-0 flex-1 p-6">
                 <p className={`text-xs leading-relaxed ${darkMode ? "text-zinc-400" : "text-zinc-600"}`}>
                   {selectedProject.desc}
                 </p>
+                {selectedProject.contribution && (
+                  <div className="mt-4">
+                    <h3 className={`mb-1.5 text-xs font-semibold ${darkMode ? "text-zinc-200" : "text-zinc-800"}`}>
+                      {translations[lang].projectContributionTitle}
+                    </h3>
+                    <p className={`text-xs leading-relaxed ${darkMode ? "text-zinc-400" : "text-zinc-600"}`}>
+                      {selectedProject.contribution}
+                    </p>
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-1.5 mt-4">
                   {selectedProject.tags.map((tag, i) => (
                     <span key={i} className={`text-[10px] px-2.5 py-1 rounded-lg font-medium border ${darkMode ? "bg-zinc-800 text-zinc-300 border-zinc-700" : "bg-zinc-100 text-zinc-700 border-zinc-200"}`}>
@@ -1192,14 +1238,7 @@ export default function App() {
                     </div>
                   </div>
                 )}
-
               </div>
-              <button
-                onClick={() => setSelectedProjectIndex(null)}
-                className="mt-6 bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-semibold text-xs w-fit self-end transition shadow-sm"
-              >
-                {translations[lang].projectClose}
-              </button>
             </div>
           </div>
         </div>
