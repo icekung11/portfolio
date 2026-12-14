@@ -77,6 +77,15 @@ const propertyLink = {
 
 const propertyLinkDemo = "https://propertylink-tau.vercel.app/";
 
+const snackTrendBox = {
+  title: "SnackTrend Box",
+  image: baseAsset("snack-trend-box.png"),
+  tags: ["Flutter", "Dart", "Firebase", "Cloud Firestore"],
+};
+
+const snackTrendBoxApk = baseAsset("snack-trend-box-debug.apk");
+const snackTrendBoxReport = baseAsset("SnackTrend-Box-Detailed.docx");
+
 const projects = {
   en: [
     {
@@ -84,6 +93,14 @@ const projects = {
       desc: "PropertyLink helps people find property to buy or rent in Thailand. Users can browse and save listings in Thai or English. Sellers can submit listings for review before they go live.",
       contribution: "I worked as a Full-stack Developer on our three-person team. I helped build the frontend and backend, including language switching, property search filters, and the five-step form sellers use to create a listing.",
       links: [{ label: "💻 View live site", url: propertyLinkDemo }]
+    },
+    {
+      ...snackTrendBox,
+      desc: "SnackTrend Box is an Android app where you can browse snack boxes, add them to your cart, and try a demo checkout. Sign in with Google to see past orders, collect points, and redeem rewards. Your cart, order history, and points are saved in Cloud Firestore. The app is available in Thai and English, with light and dark themes.",
+      links: [
+        { label: "Project report (Word)", url: snackTrendBoxReport, download: true },
+        { label: "Download Android APK (debug)", url: snackTrendBoxApk, download: true },
+      ],
     },
     {
       title: "Fourier Series Calculator & Plotter",
@@ -168,6 +185,14 @@ const projects = {
       desc: "เว็บไซต์ค้นหาอสังหาริมทรัพย์สำหรับซื้อหรือเช่าในไทย ใช้งานได้ทั้งภาษาไทยและอังกฤษ ผู้ใช้บันทึกประกาศที่สนใจได้ ส่วนผู้ขายส่งประกาศให้ผู้ดูแลตรวจก่อนเผยแพร่",
       contribution: "โปรเจกต์นี้เราทำกัน 3 คน ผมรับบท Full-stack Developer ดูแลทั้ง Frontend และ Backend งานที่ผมทำมีทั้งระบบสลับภาษา ตัวกรองค้นหา และฟอร์ม 5 ขั้นตอนที่ผู้ขายใช้สร้างประกาศ",
       links: [{ label: "💻 ทดลองใช้เว็บไซต์", url: propertyLinkDemo }]
+    },
+    {
+      ...snackTrendBox,
+      desc: "SnackTrend Box เป็นแอป Android ที่ให้เลือกกล่องขนมใส่ตะกร้าแล้วลองสั่งซื้อได้ เมื่อล็อกอินด้วย Google ก็กลับมาดูประวัติการสั่งซื้อ สะสมแต้ม และแลกของรางวัลได้ โดยเก็บข้อมูลตะกร้า ประวัติ และแต้มไว้ใน Cloud Firestore แอปใช้ได้ทั้งภาษาไทยและอังกฤษ และเลือกธีมสว่างหรือมืดได้",
+      links: [
+        { label: "ดาวน์โหลดรายงานโครงการ (Word)", url: snackTrendBoxReport, download: true },
+        { label: "ดาวน์โหลด APK สำหรับ Android (debug)", url: snackTrendBoxApk, download: true },
+      ],
     },
     {
       title: "เครื่องคำนวณและวาดกราฟอนุกรมฟูเรียร์",
@@ -1224,6 +1249,7 @@ export default function App() {
                         <a 
                           key={i} 
                           href={link.url} 
+                          download={link.download}
                           target="_blank" 
                           rel="noreferrer"
                           className={`flex items-center gap-1.5 text-[11px] px-3.5 py-2 rounded-lg font-semibold border transition-colors ${

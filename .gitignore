@@ -29,6 +29,7 @@ dist-ssr/
 build/
 out/
 .output/
+/public/snack-trend-box-debug.apk
 
 # Cache & Temporary Files
 .cache/
