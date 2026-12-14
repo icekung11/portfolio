@@ -279,6 +279,24 @@ const projects = {
 const certificates = {
   en: [
     {
+      id: "cert-ai-for-all",
+      title: "Amazon Quick Training · AI for All Hackathon",
+      issuer: "Thammasat University, TU RAC, ThaksaAI, and True",
+      date: "2026",
+      image: baseAsset("cert_AIFORALL.png"),
+      desc: "Completed Amazon Quick training as part of the AI for All Hackathon on November 6, 2026.",
+      tags: ["AI", "Amazon Quick"]
+    },
+    {
+      id: "cert-ncsa-ai-ctf",
+      title: "NCSA AI CTF 2026",
+      issuer: "National Cyber Security Agency of Thailand",
+      date: "2026",
+      image: baseAsset("cert_AICTF.png"),
+      desc: "Received a certificate of participation for NCSA AI CTF 2026 on March 28, 2026.",
+      tags: ["AI", "Cybersecurity", "CTF"]
+    },
+    {
       id: "cert-Foundation AI (theory)",
       title: "AI & Machine Learning Foundations (Theory)",
       issuer: "Artificial Intelligence Association of Thailand",
@@ -364,6 +382,24 @@ const certificates = {
     */
   ],
   th: [
+    {
+      id: "cert-ai-for-all",
+      title: "อบรม Amazon Quick · AI for All Hackathon",
+      issuer: "มหาวิทยาลัยธรรมศาสตร์, TU RAC, ThaksaAI และ True",
+      date: "2026",
+      image: baseAsset("cert_AIFORALL.png"),
+      desc: "ผ่านการอบรมการใช้งาน Amazon Quick ภายใต้โครงการ AI for All Hackathon เมื่อวันที่ 6 พฤศจิกายน 2569",
+      tags: ["AI", "Amazon Quick"]
+    },
+    {
+      id: "cert-ncsa-ai-ctf",
+      title: "NCSA AI CTF 2026",
+      issuer: "สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ",
+      date: "2026",
+      image: baseAsset("cert_AICTF.png"),
+      desc: "ได้รับเกียรติบัตรการเข้าร่วม NCSA AI CTF 2026 เมื่อวันที่ 28 มีนาคม 2569",
+      tags: ["AI", "Cybersecurity", "CTF"]
+    },
     {
       id: "cert-Foundation AI (theory)",
       title: "พื้นฐานปัญญาประดิษฐ์และการเรียนรู้ของเครื่อง (ทฤษฎี)",
