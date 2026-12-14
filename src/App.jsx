@@ -96,7 +96,8 @@ const projects = {
     },
     {
       ...snackTrendBox,
-      desc: "SnackTrend Box is an Android app where you can browse snack boxes, add them to your cart, and try a demo checkout. Sign in with Google to see past orders, collect points, and redeem rewards. Your cart, order history, and points are saved in Cloud Firestore. The app is available in Thai and English, with light and dark themes.",
+      desc: "An Android prototype for shopping for snack boxes, with a demo checkout and a rewards program that gives customers a reason to come back.",
+      details: "SnackTrend Box is an Android prototype for shopping for snack boxes online. It makes products easy to browse and encourages customers to return by letting them earn points and redeem rewards. The app includes a shopping cart, order history, and Google sign-in, with data stored in Cloud Firestore. It supports Thai and English and offers light and dark themes.",
       links: [
         { label: "Project report (Word)", url: snackTrendBoxReport, download: true },
         { label: "Download Android APK (debug)", url: snackTrendBoxApk, download: true },
@@ -188,7 +189,8 @@ const projects = {
     },
     {
       ...snackTrendBox,
-      desc: "SnackTrend Box เป็นแอป Android ที่ให้เลือกกล่องขนมใส่ตะกร้าแล้วลองสั่งซื้อได้ เมื่อล็อกอินด้วย Google ก็กลับมาดูประวัติการสั่งซื้อ สะสมแต้ม และแลกของรางวัลได้ โดยเก็บข้อมูลตะกร้า ประวัติ และแต้มไว้ใน Cloud Firestore แอปใช้ได้ทั้งภาษาไทยและอังกฤษ และเลือกธีมสว่างหรือมืดได้",
+      desc: "แอป Android ต้นแบบสำหรับเลือกซื้อกล่องขนมออนไลน์ มีระบบทดลองสั่งซื้อและสะสมแต้มแลกของรางวัล เพื่อให้ลูกค้ามีเหตุผลกลับมาใช้งานอีก",
+      details: "SnackTrend Box เป็นแอปพลิเคชัน Android สำหรับจำลองการซื้อขายกล่องขนมออนไลน์ โดยมุ่งเน้นความสะดวกในการเลือกซื้อสินค้าและสร้างความสัมพันธ์ระหว่างธุรกิจกับลูกค้าผ่านระบบสะสมคะแนนและแลกของรางวัล รองรับการจัดการตะกร้า ประวัติการสั่งซื้อ การเข้าสู่ระบบผ่าน Google และจัดเก็บข้อมูลด้วย Cloud Firestore พร้อมรองรับสองภาษาและธีมสว่าง–มืด เพื่อเพิ่มความยืดหยุ่นและประสบการณ์ที่ดีแก่ผู้ใช้งาน",
       links: [
         { label: "ดาวน์โหลดรายงานโครงการ (Word)", url: snackTrendBoxReport, download: true },
         { label: "ดาวน์โหลด APK สำหรับ Android (debug)", url: snackTrendBoxApk, download: true },
@@ -1221,7 +1223,7 @@ export default function App() {
               </div>
               <div className="min-w-0 flex-1 p-6">
                 <p className={`text-xs leading-relaxed ${darkMode ? "text-zinc-400" : "text-zinc-600"}`}>
-                  {selectedProject.desc}
+                  {selectedProject.details ?? selectedProject.desc}
                 </p>
                 {selectedProject.contribution && (
                   <div className="mt-4">
