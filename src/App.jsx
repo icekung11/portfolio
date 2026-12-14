@@ -762,14 +762,7 @@ export default function App() {
       {/* Navbar */}
       <nav className={`px-6 md:px-12 py-4 border-b backdrop-blur-md sticky top-0 z-40 transition-colors ${darkMode ? "border-zinc-800/80 bg-[#09090b]/90 text-zinc-100" : "border-zinc-200 bg-white/90 text-zinc-900 shadow-sm"}`}>
         <div className="max-w-5xl mx-auto flex justify-between items-center w-full">
-          <a href="#top" className={`text-sm sm:text-lg font-bold tracking-tight transition flex items-center gap-2 ${darkMode ? "text-white hover:text-blue-400" : "text-zinc-900 hover:text-blue-600"}`}>
-            <img
-              src={baseAsset("portfolio-logo.jpg")}
-              alt=""
-              width={36}
-              height={36}
-              className="size-8 shrink-0 rounded-lg object-contain sm:size-9"
-            />
+          <a href="#top" className={`text-lg font-bold tracking-tight transition flex items-center gap-1 ${darkMode ? "text-white hover:text-blue-400" : "text-zinc-900 hover:text-blue-600"}`}>
             KITTITHAT.D
           </a>
 
